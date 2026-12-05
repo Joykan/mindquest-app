@@ -85,6 +85,9 @@ const ADVICE =
   /\b(advice|tips?|suggest(ions?)?|ideas?|what (can|should) i do|how (can|do|should) i (stop|cope|calm|deal|handle|manage)|ushauri|nishauri|nifanye nini|nifanyeje)\b/;
 
 /** Words that say how someone feels, when the model read the message as feeling good or as unclear. */
+const UNWELL =
+  /\b(sick|unwell|ill|fever|feverish|headache|nausea|nauseous|stomach ?ache|not well|mgonjwa|naumwa|homa|kichwa kinauma)\b/;
+
 const FEELING_WORDS: [string, RegExp][] = [
   ["feel_stressed", /\b(stress(ed|ful)?|pressure|pressured|msongo|nimesongwa|nimesongamana)\b/],
   [
@@ -115,6 +118,9 @@ export function refine(r: Resolved, text: string): Resolved {
   if (ENCOURAGE.test(t)) return as("ask_encouragement");
   if (BETTER.test(t) && !NOT_BETTER.test(t)) return as("feel_better");
   if (ADVICE.test(t)) return as("ask_ideas");
+  // "am feeling sick" is about the body, not a good mood. "sick of this" and
+  // "sick and tired" are about feelings, so they are left alone.
+  if (UNWELL.test(t) && !/\bsick (of|and tired|to my)\b/.test(t)) return as("feel_unwell");
   if (r.intent === "feel_good" || r.intent === "fallback") {
     for (const [intent, re] of FEELING_WORDS) {
       const m = re.exec(t);

@@ -305,6 +305,19 @@ export const REPLIES: Record<string, Record<Lang, string[]>> = {
       "Asante kwa kuniambia{, nick}. Nafurahi unaendelea kupata nafuu. Ungependa kurekodi unavyojisikia sasa?",
     ],
   },
+  // Said they feel sick (the body, not the mood).
+  feel_unwell: {
+    en: [
+      "I'm sorry you're not feeling well{, nick}. Rest if you can and drink some water. If it doesn't ease or it feels serious, please see a doctor or visit a clinic. I'm here if you'd like to talk.",
+      "That doesn't sound nice{, nick}. Your body needs care today, so go easy on yourself. If you stay unwell, a clinic visit is a good idea. Would you like a short breathing exercise to help you rest?",
+      "Oh no{, nick}, I hope you feel better soon. Rest, water and something light to eat can help. If it gets worse, please get medical help. I'm not a doctor, but I'm happy to keep you company.",
+    ],
+    sw: [
+      "Pole kwa kutojisikia vizuri{, nick}. Pumzika ukiweza na unywe maji. Ikiwa haitapungua au inaonekana kuwa mbaya, tafadhali muone daktari au tembelea kliniki. Niko hapa ukitaka kuzungumza.",
+      "Pole sana{, nick}. Mwili wako unahitaji uangalizi leo, kwa hivyo jipe nafasi. Ukiendelea kuwa mgonjwa, kutembelea kliniki ni wazo zuri. Ungependa mazoezi mafupi ya kupumua ili kukusaidia kupumzika?",
+      "Pole{, nick}, natumaini utapata nafuu hivi karibuni. Kupumzika, maji na chakula kidogo chepesi kunaweza kusaidia. Ikizidi, tafadhali tafuta msaada wa kitabibu. Mimi si daktari, lakini nafurahi kukaa nawe.",
+    ],
+  },
   ask_encouragement: {
     en: [
       "You showed up today, and that already takes effort{, nick}. You don't have to fix everything at once. One small step is enough.",
