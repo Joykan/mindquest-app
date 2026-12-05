@@ -793,3 +793,15 @@ Deno.test("a typed 'very stressed' answer to a check-in is not read as better", 
   );
   assertEquals(tapped.intent, "follow_worse");
 });
+
+Deno.test("feeling physically sick is not read as a good mood", () => {
+  for (const mode of ["vent", "comfort", "guide"] as const) {
+    for (const text of ["am feeling sick", "I have a headache and fever", "nimekuwa mgonjwa"]) {
+      const d = decide(parse("feel_good", 0.9), null, "en", first, text, THRESHOLD, null, mode);
+      assertEquals(d.replyKey, "feel_unwell", `${mode}: ${text}`);
+    }
+  }
+  // Feelings, not the body: left to the usual rules.
+  const d = decide(parse("feel_good", 0.9), null, "en", first, "I am sick of this", THRESHOLD, null, "guide");
+  assertEquals(d.replyKey === "feel_unwell", false);
+});
