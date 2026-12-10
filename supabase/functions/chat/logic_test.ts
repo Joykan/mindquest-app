@@ -805,3 +805,31 @@ Deno.test("feeling physically sick is not read as a good mood", () => {
   const d = decide(parse("feel_good", 0.9), null, "en", first, "I am sick of this", THRESHOLD, null, "guide");
   assertEquals(d.replyKey === "feel_unwell", false);
 });
+
+Deno.test("a death is met with a grief reply in every mode, even as a friend's loss", () => {
+  for (const mode of ["guide", "comfort", "vent"] as const) {
+    for (
+      const text of ["my friend just lost her sister", "my grandmother passed away", "rafiki yangu amefariki"]
+    ) {
+      const d = decide(parse("fallback", 0.2), "comfort_start", "en", first, text, THRESHOLD, null, mode);
+      assertEquals(d.replyKey, "grief", `${mode}: ${text}`);
+    }
+  }
+  // Not a death: left alone.
+  const d = decide(parse("feel_sad", 0.9), null, "en", first, "I lost my phone", THRESHOLD, null, "comfort");
+  assertEquals(d.replyKey === "grief", false);
+});
+
+Deno.test("'comfort me' is read as a request for encouragement", () => {
+  const d = decide(
+    parse("fallback", 0.2),
+    "comfort_more",
+    "en",
+    first,
+    "comfort me",
+    THRESHOLD,
+    null,
+    "comfort",
+  );
+  assertEquals(d.intent, "ask_encouragement");
+});

@@ -78,7 +78,7 @@ const NOT_BETTER = /\b(not|no|never|isn t|aren t|don t|sijapata|sio|siko)\b( \w+
 
 /** Asking to be encouraged. */
 const ENCOURAGE =
-  /\b(encourage me|motivate me|cheer me up|give me (some )?(hope|motivation|encouragement)|say something (nice|kind|encouraging)|nitie moyo|nipe moyo|nihamasishe|nifariji)\b/;
+  /\b(encourage me|motivate me|cheer me up|give me (some )?(hope|motivation|encouragement)|say something (nice|kind|encouraging)|comfort me|console me|nitie moyo|nipe moyo|nipe faraja|nihamasishe|nifariji)\b/;
 
 /** Asking for advice or something to try. */
 const ADVICE =
@@ -87,6 +87,10 @@ const ADVICE =
 /** Words that say how someone feels, when the model read the message as feeling good or as unclear. */
 const UNWELL =
   /\b(sick|unwell|ill|fever|feverish|headache|nausea|nauseous|stomach ?ache|not well|mgonjwa|naumwa|homa|kichwa kinauma)\b/;
+
+/** Someone has died (the user's or a friend's loss): words about death and bereavement. */
+const GRIEF =
+  /\b(died|passed away|passed on|funeral|burial|bereaved|grieving|grief|amefariki|alifariki|wamefariki|nimefiwa|amefiwa|kifo|msiba|mazishi)\b|\blost (her|his|my|their|our) (mother|mum|mom|father|dad|sister|brother|friend|parents?|grand(mother|father|ma|pa)|child|son|daughter|baby|husband|wife|uncle|aunt|cousin)\b/;
 
 const FEELING_WORDS: [string, RegExp][] = [
   ["feel_stressed", /\b(stress(ed|ful)?|pressure|pressured|msongo|nimesongwa|nimesongamana)\b/],
@@ -430,6 +434,16 @@ export function decide(
       previousReplyKey === "ask_safety" || previousReplyKey === "comfort_start" ||
       previousReplyKey === "pattern");
   if (threshold !== 0 && !answering) r = refine(r, text);
+  // Someone died: say so with care, in every mode (not a generic "carrying a lot").
+  if (threshold !== 0 && previousReplyKey !== "ask_safety" && GRIEF.test(plain(text))) {
+    r = { intent: "grief", confidence: Math.max(r.confidence, 0.9) };
+    return {
+      intent: r.intent,
+      confidence: r.confidence,
+      replyKey: "grief",
+      text: pick("grief", lang, rng, undefined, nick),
+    };
+  }
   const out = (replyKey: string, textKey = replyKey, name?: string): Decision => ({
     intent: r.intent,
     confidence: r.confidence,
