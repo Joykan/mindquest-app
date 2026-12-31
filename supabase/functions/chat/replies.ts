@@ -482,16 +482,34 @@ export const REPLIES: Record<string, Record<Lang, string[]>> = {
       "Niko hapa nawe{, nick}, na hakuna shinikizo la kusema jambo sahihi. Ungependa kunieleza zaidi, au nikae nawe kwa muda tu?",
     ],
   },
+  grief: {
+    en: [
+      "I'm so sorry{, nick}. Losing someone is one of the hardest things there is. There's no right way to feel right now. Would you like to tell me about them, or just have me stay with you?",
+      "That is a heavy loss, and I'm sorry. Grief can come in waves, and whatever you or your friend feel is okay. I'm here to listen.",
+      "I'm really sorry to hear that. If it's a friend who's grieving, simply being there and listening means a lot. And you matter too, so how are you holding up?",
+    ],
+    sw: [
+      "Pole sana{, nick}. Kumpoteza mtu ni mojawapo ya mambo magumu zaidi. Hakuna njia sahihi ya kuhisi sasa hivi. Ungependa kunieleza kuhusu yeye, au nikae nawe tu?",
+      "Hilo ni pigo kubwa, pole sana. Huzuni huja kama mawimbi, na unachohisi wewe au rafiki yako ni sawa. Niko hapa kukusikiliza.",
+      "Pole sana kusikia hivyo. Kama ni rafiki anayeomboleza, kuwa naye na kumsikiliza kunamaanisha mengi. Na wewe pia unajali, uko aje?",
+    ],
+  },
   comfort_more: {
     en: [
       "That sounds really hard, and it's okay to feel the way you do. You're not a burden for saying it out loud.",
       "Thank you for trusting me with that. You don't have to be strong right now.",
       "You've been carrying a lot. I'm glad you're not carrying it silently tonight.",
+      "I'm right here. You don't have to find the right words, and you don't have to fix anything tonight.",
+      "Whatever you're feeling is allowed. I'm staying with you.",
+      "It makes sense that this weighs on you. Take your time, I'm not going anywhere.",
     ],
     sw: [
       "Hilo linaonekana gumu sana, na ni sawa kujisikia hivyo. Wewe si mzigo kwa kusema waziwazi.",
       "Asante kwa kuniamini na hilo. Huhitaji kuwa na nguvu sasa hivi.",
       "Umekuwa ukibeba mengi. Nafurahi huyabebi kimya kimya leo.",
+      "Niko hapa. Huhitaji kutafuta maneno sahihi, wala kurekebisha chochote leo usiku.",
+      "Chochote unachohisi kinaruhusiwa. Nakaa nawe.",
+      "Inaeleweka kwamba hili linakulemea. Chukua muda wako, siendi popote.",
     ],
   },
   comfort_stay: {
