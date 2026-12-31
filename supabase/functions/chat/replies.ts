@@ -482,6 +482,14 @@ export const REPLIES: Record<string, Record<Lang, string[]>> = {
       "Niko hapa nawe{, nick}, na hakuna shinikizo la kusema jambo sahihi. Ungependa kunieleza zaidi, au nikae nawe kwa muda tu?",
     ],
   },
+  tip_guide: {
+    en: ["If you'd like more ideas like this, tap Guide at the top."],
+    sw: ["Ukipenda mawazo zaidi kama haya, gusa Guide juu."],
+  },
+  tip_comfort: {
+    en: ["If you'd rather I just stay with you, tap Comfort at the top."],
+    sw: ["Ukipendelea nikae nawe tu, gusa Comfort juu."],
+  },
   grief: {
     en: [
       "I'm so sorry{, nick}. Losing someone is one of the hardest things there is. There's no right way to feel right now. Would you like to tell me about them, or just have me stay with you?",

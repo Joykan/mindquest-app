@@ -411,7 +411,7 @@ export function nickname(username: string | null | undefined): string | null {
  * `parse` is null when no model could read the message. `threshold` is the
  * confidence cut-off of the model that read it.
  */
-export function decide(
+function decideCore(
   parse: RasaParse | null,
   previousReplyKey: string | null,
   lang: Lang,
@@ -601,6 +601,27 @@ export function decide(
     default:
       return out(r.intent in REPLIES ? r.intent : "fallback");
   }
+}
+
+/**
+ * Decides the reply, then suggests a better-fitting chat mode when one is
+ * clearly wanted: ideas asked for in Vent or Comfort, or a death in Guide.
+ */
+export function decide(
+  parse: RasaParse | null,
+  previousReplyKey: string | null,
+  lang: Lang,
+  rng: () => number = Math.random,
+  text = "",
+  threshold = THRESHOLD,
+  nick: string | null = null,
+  mode: Mode = "guide",
+): Decision {
+  const d = decideCore(parse, previousReplyKey, lang, rng, text, threshold, nick, mode);
+  let tip: string | null = null;
+  if (mode !== "guide" && d.intent === "ask_ideas") tip = "tip_guide";
+  else if (mode === "guide" && d.replyKey === "grief") tip = "tip_comfort";
+  return tip ? { ...d, text: `${d.text} ${pick(tip, lang, rng)}` } : d;
 }
 
 /** Worries Chipu can check in on later (not "other" or "unsure"). */

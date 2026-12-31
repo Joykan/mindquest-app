@@ -833,3 +833,39 @@ Deno.test("'comfort me' is read as a request for encouragement", () => {
   );
   assertEquals(d.intent, "ask_encouragement");
 });
+
+Deno.test("Chipu suggests the mode that fits what was asked", () => {
+  const ideas = decide(
+    parse("ask_ideas", 0.9),
+    null,
+    "en",
+    first,
+    "give me some ideas",
+    THRESHOLD,
+    null,
+    "vent",
+  );
+  assertEquals(ideas.text.includes("tap Guide"), true);
+  const grief = decide(
+    parse("fallback", 0.2),
+    null,
+    "en",
+    first,
+    "my aunt passed away",
+    THRESHOLD,
+    null,
+    "guide",
+  );
+  assertEquals(grief.text.includes("tap Comfort"), true);
+  const plain = decide(
+    parse("ask_ideas", 0.9),
+    null,
+    "en",
+    first,
+    "give me some ideas",
+    THRESHOLD,
+    null,
+    "guide",
+  );
+  assertEquals(plain.text.includes("tap Guide"), false);
+});
